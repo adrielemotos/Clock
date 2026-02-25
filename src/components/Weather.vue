@@ -51,7 +51,7 @@ onMounted(() => {
     border-radius: 20px;
     color: white;
     text-align: center;
-    min-width: 380px;
+    min-width: 300px;
     font-size: 24px;
 }
 

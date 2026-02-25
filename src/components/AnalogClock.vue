@@ -38,8 +38,8 @@ onMounted(() => {
 });
 
 function getNumberStyle(n) {
-    const angle = (n * 30 - 90) * (Math.PI / 180); // converte para radianos
-    const radius = 100; // ajuste conforme o tamanho do relógio
+    const angle = (n * 30 - 90) * (Math.PI / 180);
+    const radius = 100;
     const x = radius * Math.cos(angle);
     const y = radius * Math.sin(angle);
     return {
