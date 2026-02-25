@@ -1,6 +1,11 @@
 <template>
   <div class="background">
     <div class="overlay">
+      <div class="leaves">
+        <span v-for="n in 15" :key="n" :style="randomLeafStyle()">
+          🍂🍁
+        </span>
+      </div>
       <div class="main">
 
         <div class="container">
@@ -25,6 +30,20 @@
 import AnalogClock from './components/AnalogClock.vue'
 import MusicPlayer from './components/MusicPlayer.vue';
 import Weather from './components/Weather.vue'
+
+function randomLeafStyle() {
+  const left = Math.random() * 100
+  const duration = 10 + Math.random() * 10
+  const size = 1 + Math.random() * 1.5
+  const delay = Math.random() * 5
+
+  return {
+    left: left + '%',
+    animationDuration: duration + 's',
+    fontSize: size + 'rem',
+    animationDelay: delay + 's'
+  }
+}
 </script>
 
 <style>
@@ -100,5 +119,34 @@ body {
     gap: 70px;
   }
 
+}
+
+.leaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.leaves span {
+  position: absolute;
+  top: -10%;
+  opacity: 0.7;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(30px, 50vh) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(-30px, 110vh) rotate(360deg);
+  }
 }
 </style>
