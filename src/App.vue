@@ -2,12 +2,20 @@
   <div class="background">
     <div class="overlay">
       <div class="main">
+
         <div class="container">
+
           <div class="app">
-            <AnalogClock />
-            <Weather />
+            <div class="top-section">
+              <AnalogClock />
+              <Weather />
+            </div>
           </div>
+
+          <MusicPlayer />
+
         </div>
+
       </div>
     </div>
   </div>
@@ -15,12 +23,14 @@
 
 <script setup>
 import AnalogClock from './components/AnalogClock.vue'
+import MusicPlayer from './components/MusicPlayer.vue';
 import Weather from './components/Weather.vue'
 </script>
 
 <style>
 html,
-body #app {
+body,
+#app {
   margin: 0;
   height: 100%;
 }
@@ -29,18 +39,9 @@ body {
   font-family: "Playfair Display", serif;
 }
 
-.app {
-  display: flex;
-  align-items: center;
-  gap: 320px;
-}
-
 .background {
   position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100vw;
+  inset: 0;
   background-image: url('./assets/catimage.jpg');
   background-size: cover;
   background-position: center;
@@ -48,30 +49,56 @@ body {
 }
 
 .overlay {
+  position: absolute;
+  inset: 0;
   background: linear-gradient(rgba(60, 42, 33, 0.7),
       rgba(92, 64, 51, 0.4));
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 140px;
+  padding-top: 120px;
 }
 
 .main {
-  gap: 60px;
+  width: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
 }
 
 .container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 300px;
+  padding: 0 20px;
+}
+
+.app {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.top-section {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 60px;
+  gap: clamp(40px, 8vw, 160px);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 900px) {
+
+  .top-section {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .container {
+    gap: 70px;
+  }
+
 }
 </style>
