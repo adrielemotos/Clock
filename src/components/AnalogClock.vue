@@ -12,7 +12,7 @@
         <div class="hand second" :style="{ transform: `rotate(${secondAngle}deg)` }"></div>
 
         <div class="center-wrapper">
-            <div class="center-leaf">🍂</div>
+            <div class="center-leaf">🍁</div>
         </div>
 
     </div>
@@ -61,7 +61,9 @@ function getNumberStyle(n) {
     margin: 0 20px;
     background: #6e5738d2;
     overflow: hidden;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 0 0 10px rgba(139, 94, 60, 0.6),
+        0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .number {
@@ -95,31 +97,34 @@ function getNumberStyle(n) {
     width: 6px;
     height: 60px;
     background-color: #dd7a34;
+    border-radius: 10px;
 }
 
 .hand.minute {
     width: 4px;
     height: 80px;
     background: white;
+    border-radius: 10px;
 }
 
 .hand.second {
     width: 2px;
     height: 100px;
-    background-color: #c74b47;
+    background-color: #eb3373c2;
+    border-radius: 10px;
 }
 
 .center-wrapper {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate( 15%, -0%);
+    transform: translate(5%, -0%);
     z-index: 10;
 }
 
 .center-leaf {
     font-size: 26px;
-    filter: drop-shadow(0 0 3px rgba(0,0,0,0.4));
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.4));
     animation: sway 3s ease-in-out infinite;
 }
 

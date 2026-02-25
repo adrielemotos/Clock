@@ -45,13 +45,14 @@ onMounted(() => {
 
 <style scoped>
 .weather {
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: #dd7a343a;
     backdrop-filter: blur(10px);
-    padding: 20px;
+    padding: 35px;
     border-radius: 20px;
     color: white;
     text-align: center;
-    min-width: 180px;
+    min-width: 380px;
+    font-size: 24px;
 }
 
 .temp {

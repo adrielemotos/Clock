@@ -25,10 +25,14 @@ body #app {
   height: 100%;
 }
 
+body {
+  font-family: "Playfair Display", serif;
+}
+
 .app {
   display: flex;
   align-items: center;
-  gap: 60px;
+  gap: 320px;
 }
 
 .background {
@@ -53,7 +57,8 @@ body #app {
   width: 100%;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 140px;
 }
 
 .main {
