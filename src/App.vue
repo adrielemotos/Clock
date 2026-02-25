@@ -1,8 +1,13 @@
 <template>
   <div class="background">
     <div class="overlay">
-      <div class="app">
-        <AnalogClock />
+      <div class="main">
+        <div class="container">
+          <div class="app">
+            <AnalogClock />
+            <Weather />
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -10,6 +15,7 @@
 
 <script setup>
 import AnalogClock from './components/AnalogClock.vue'
+import Weather from './components/Weather.vue'
 </script>
 
 <style>
@@ -17,6 +23,12 @@ html,
 body #app {
   margin: 0;
   height: 100%;
+}
+
+.app {
+  display: flex;
+  align-items: center;
+  gap: 60px;
 }
 
 .background {
@@ -42,5 +54,19 @@ body #app {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.main {
+  gap: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
 }
 </style>

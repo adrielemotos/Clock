@@ -1,15 +1,19 @@
 <template>
     <div class="clock">
+
         <div v-for="n in 12" :key="n" class="number" :style="{ transform: `rotate(${n * 30}deg)` }">
             <span :style="{ transform: `rotate(-${n * 30}deg)` }">
                 {{ n }}
             </span>
         </div>
-    </div>
 
-    <div class="hand hour" :style="{ transform: `rotate(${hourAngle}deg)` }"></div>
-    <div class="hand minute" :style="{ transform: `rotate(${minuteAngle}deg)` }"></div>
-    <div class="hand second" :style="{ transform: `rotate(${secondAngle}deg)` }"></div>
+        <div class="hand hour" :style="{ transform: `rotate(${hourAngle}deg)` }"></div>
+        <div class="hand minute" :style="{ transform: `rotate(${minuteAngle}deg)` }"></div>
+        <div class="hand second" :style="{ transform: `rotate(${secondAngle}deg)` }"></div>
+
+        <div class="center-leaf">🍂</div>
+
+    </div>
 </template>
 
 <script setup>
@@ -52,8 +56,10 @@ function getNumberStyle(n) {
     height: 250px;
     border: 5px solid #ffffff8f;
     border-radius: 50%;
-    margin: 50px auto;
+    margin: 0 20px;
     background: #6e5738d2;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
 }
 
 .number {
@@ -65,7 +71,7 @@ function getNumberStyle(n) {
     height: 100%;
     transform-origin: center;
     text-align: center;
-    
+
 }
 
 .number span {
@@ -77,27 +83,37 @@ function getNumberStyle(n) {
 
 .hand {
     position: absolute;
-    width: 50%;
-    height: 2px;
-    background: rgb(255, 255, 255);
-    top: 50%;
+    bottom: 50%;
     left: 50%;
-    transform-origin: 0% 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%);
 }
 
 .hand.hour {
-    height: 3px;
-    width: 56px;
+    width: 6px;
+    height: 60px;
     background-color: #46331a;
 }
 
 .hand.minute {
-    height: 3px;
-    width: 76px;
+    width: 4px;
+    height: 80px;
+    background: white;
 }
 
 .hand.second {
-    height: 1px;
-    width: 76px;
+    width: 2px;
+    height: 100px;
+    background-color: red;
+}
+
+.center-leaf {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-size: 24px;
+    z-index: 10;
+    filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.4));
 }
 </style>
